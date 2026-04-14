@@ -1,0 +1,235 @@
+{
+  "main": {
+    "id": "e53abf3ba6d9dde2",
+    "type": "split",
+    "children": [
+      {
+        "id": "c94069f4c12b1615",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a08afaf68e8f102a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki/recommended-control-architecture.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "recommended-control-architecture"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "4192fa36db3ad7b1",
+    "type": "split",
+    "children": [
+      {
+        "id": "d62d794fc5e7a5e6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9e001ef1b2ef7ba8",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "b157f054ba38128e",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "8244118a8ead3da3",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "2143678c4b9506a1",
+    "type": "split",
+    "children": [
+      {
+        "id": "1980787a02e632c2",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "f02632571fa96090",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "wiki/recommended-control-architecture.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for recommended-control-architecture"
+            }
+          },
+          {
+            "id": "94227a3da9caf495",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "wiki/recommended-control-architecture.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from recommended-control-architecture"
+            }
+          },
+          {
+            "id": "12c738eb57ea23e2",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "323109ecc31992f3",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "1c98dda39b99165d",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "wiki/recommended-control-architecture.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of recommended-control-architecture"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "a08afaf68e8f102a",
+  "lastOpenFiles": [
+    "wiki/fan-ramp-strategy.md",
+    "wiki/strategy-decision-matrix.md",
+    "wiki/control-strategy.md",
+    "wiki/strategy-decision-matrix.csv",
+    "wiki/competition-rules.md",
+    "wiki/recommended-control-architecture.md",
+    "wiki/linear-mpc-implementation.md",
+    "wiki/vesc-can-protocol.md",
+    "raw/comm_can.md",
+    "wiki/control-methods-comparison.md",
+    "wiki/team-discord-chat.md",
+    "wiki/traction-control.md",
+    "wiki/tire-friction-model.md",
+    "wiki/downforce-fan-system.md",
+    "wiki/braking-controller.md",
+    "wiki/car-specification.md",
+    "wiki/software-architecture.md",
+    "wiki/yaw-controller.md",
+    "wiki/log.md",
+    "wiki/longitudinal-controller.md",
+    "wiki/control-deep-dive.md",
+    "wiki/ekf-design-detail.md",
+    "wiki/overview.md",
+    "CLAUDE.md",
+    "wiki/vesc-communication.md",
+    "wiki/ekf-state-estimator.md",
+    "wiki/speed-profile-calculator.md",
+    "raw/assets/YTDown.com_YouTube_VESC-Balance-Tutorial-v2-IMU_Media_Mn5F-1n3ZoI_001_720p.mp4",
+    "raw/dragster-2026-main-main/YTDown.com_YouTube_VESC-Balance-Tutorial-v2-IMU_Media_Mn5F-1n3ZoI_001_720p.mp4",
+    "raw/assets/20260406_195128.mp4",
+    "raw/assets/20260406_094635.mp4",
+    "raw/assets/20260402_180831.mp4",
+    "raw/assets/1482283E-C002-4A2A-AECB-A9FDA5BE761E.png",
+    "raw/assets/76E730EA-115D-4074-936E-0E93F1117A79.webp",
+    "raw/assets/IMG_7897.webp",
+    "raw/assets/Unconfirmed 429157.crdownload",
+    "raw/assets/IMG_7898.webp",
+    "raw/assets/Unconfirmed 510783.crdownload",
+    "raw/assets/17CC5FFB-E58A-4D29-8D1D-848AEF557C5C.webp",
+    "raw/assets/2F80FA57-15B3-4238-985C-F6F535AEDAFB.webp",
+    "raw/assets/Unconfirmed 644925.crdownload",
+    "raw/assets/A3A9673F-EE69-4C54-8E82-688A3670F84B.webp",
+    "raw/assets/Unconfirmed 157191.crdownload",
+    "raw/assets/C6EA406E-C7CE-404D-9714-2D50CFE31B2A.webp",
+    "raw/assets/4E6A2CDF-AFD6-4AD4-BD9D-EE43300D5BB2.webp",
+    "raw/assets/203DDFAE-C984-4AC4-B437-BC3743D49BB2.webp"
+  ]
+}

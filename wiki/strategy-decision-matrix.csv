@@ -1,0 +1,42 @@
+Dragster 2026 — Strategy Decision Matrix,,,
+"All-out vs. brake-for-bonus. Update the INPUTS block from past-run data; the STRATEGIES table recomputes.",,,
+,,,
+INPUTS (edit these cells from measured past-run data),,,
+Parameter,Value,Notes
+a_max (m/s^2),46.1,Max forward accel — see wiki/tire-friction-model.md
+a_brake (m/s^2),21.0,Max braking decel — see wiki/weight-transfer-analysis.md
+D_track (m),10.0,Distance from start to finish line
+past_mu (m),0.0,"Mean bias of stop position vs aim (+ = typically overshoots)"
+past_sigma (m),0.15,"Std dev of stop position across past runs — KEY INPUT"
+p_depart_allout,0.20,"P(lane departure) going all-out (high speed at finish)"
+p_depart_brake,0.05,"P(lane departure) under brake strategy",
+,,,
+SCORING RULES,,,
+"+1.0 pt if stop in [10.0, 10.5] m",,,
+"+0.5 pt if stop in (10.5, 11.0] m",,,
+"0 pt    if stop < 10.0 (DNF: did not cross finish) or > 11.0",,,
+"0 pt    if lane departure (overrides everything)",,,
+Time is separate: lower is better — use as tiebreak within a bonus tier,,,
+,,,
+STRATEGIES,,,
+Strategy,D_aim (m),d_switch (m),v_peak (m/s),t_finish (s),E[stop_pos] (m),P(+1 zone),P(+0.5 zone),P(DNF: stop<10),p_lane_depart,E[stop_bonus] (pt),Notes
+All-out (no brake),,,"=SQRT(2*$B$8*$B$6)","=SQRT(2*$B$8/$B$6)",">11",0,0,0,=$B$11,"=(1-J22)*0","Fastest t_finish. Zero stop bonus. Crashes into end wall"
+Aim 10.10 (very aggressive),10.10,"=B23*$B$7/($B$6+$B$7)","=SQRT(2*B23*$B$6*$B$7/($B$6+$B$7))","=D23/$B$6+(D23-SQRT(D23^2-2*$B$7*($B$8-C23)))/$B$7","=B23+$B$9","=NORM.DIST(10.5,F23,$B$10,TRUE)-NORM.DIST(10,F23,$B$10,TRUE)","=NORM.DIST(11,F23,$B$10,TRUE)-NORM.DIST(10.5,F23,$B$10,TRUE)","=NORM.DIST(10,F23,$B$10,TRUE)",=$B$12,"=(1-J23)*(G23+H23*0.5)","DNF risk very high — shaves time but loses if short"
+Aim 10.25 (center of +1 zone),10.25,"=B24*$B$7/($B$6+$B$7)","=SQRT(2*B24*$B$6*$B$7/($B$6+$B$7))","=D24/$B$6+(D24-SQRT(D24^2-2*$B$7*($B$8-C24)))/$B$7","=B24+$B$9","=NORM.DIST(10.5,F24,$B$10,TRUE)-NORM.DIST(10,F24,$B$10,TRUE)","=NORM.DIST(11,F24,$B$10,TRUE)-NORM.DIST(10.5,F24,$B$10,TRUE)","=NORM.DIST(10,F24,$B$10,TRUE)",=$B$12,"=(1-J24)*(G24+H24*0.5)","Textbook optimum for symmetric error"
+Aim 10.30 (bias +1 vs DNF),10.30,"=B25*$B$7/($B$6+$B$7)","=SQRT(2*B25*$B$6*$B$7/($B$6+$B$7))","=D25/$B$6+(D25-SQRT(D25^2-2*$B$7*($B$8-C25)))/$B$7","=B25+$B$9","=NORM.DIST(10.5,F25,$B$10,TRUE)-NORM.DIST(10,F25,$B$10,TRUE)","=NORM.DIST(11,F25,$B$10,TRUE)-NORM.DIST(10.5,F25,$B$10,TRUE)","=NORM.DIST(10,F25,$B$10,TRUE)",=$B$12,"=(1-J25)*(G25+H25*0.5)","Small shift away from DNF tail"
+Aim 10.40 (robust +1),10.40,"=B26*$B$7/($B$6+$B$7)","=SQRT(2*B26*$B$6*$B$7/($B$6+$B$7))","=D26/$B$6+(D26-SQRT(D26^2-2*$B$7*($B$8-C26)))/$B$7","=B26+$B$9","=NORM.DIST(10.5,F26,$B$10,TRUE)-NORM.DIST(10,F26,$B$10,TRUE)","=NORM.DIST(11,F26,$B$10,TRUE)-NORM.DIST(10.5,F26,$B$10,TRUE)","=NORM.DIST(10,F26,$B$10,TRUE)",=$B$12,"=(1-J26)*(G26+H26*0.5)","Uses +0.5 zone as fallback"
+Aim 10.50 (edge of +1),10.50,"=B27*$B$7/($B$6+$B$7)","=SQRT(2*B27*$B$6*$B$7/($B$6+$B$7))","=D27/$B$6+(D27-SQRT(D27^2-2*$B$7*($B$8-C27)))/$B$7","=B27+$B$9","=NORM.DIST(10.5,F27,$B$10,TRUE)-NORM.DIST(10,F27,$B$10,TRUE)","=NORM.DIST(11,F27,$B$10,TRUE)-NORM.DIST(10.5,F27,$B$10,TRUE)","=NORM.DIST(10,F27,$B$10,TRUE)",=$B$12,"=(1-J27)*(G27+H27*0.5)","Coin-flip between +1 and +0.5"
+Aim 10.60 (safe-ish split),10.60,"=B28*$B$7/($B$6+$B$7)","=SQRT(2*B28*$B$6*$B$7/($B$6+$B$7))","=D28/$B$6+(D28-SQRT(D28^2-2*$B$7*($B$8-C28)))/$B$7","=B28+$B$9","=NORM.DIST(10.5,F28,$B$10,TRUE)-NORM.DIST(10,F28,$B$10,TRUE)","=NORM.DIST(11,F28,$B$10,TRUE)-NORM.DIST(10.5,F28,$B$10,TRUE)","=NORM.DIST(10,F28,$B$10,TRUE)",=$B$12,"=(1-J28)*(G28+H28*0.5)","Tilts toward +0.5 with some +1 upside"
+Aim 10.75 (center of +0.5 zone),10.75,"=B29*$B$7/($B$6+$B$7)","=SQRT(2*B29*$B$6*$B$7/($B$6+$B$7))","=D29/$B$6+(D29-SQRT(D29^2-2*$B$7*($B$8-C29)))/$B$7","=B29+$B$9","=NORM.DIST(10.5,F29,$B$10,TRUE)-NORM.DIST(10,F29,$B$10,TRUE)","=NORM.DIST(11,F29,$B$10,TRUE)-NORM.DIST(10.5,F29,$B$10,TRUE)","=NORM.DIST(10,F29,$B$10,TRUE)",=$B$12,"=(1-J29)*(G29+H29*0.5)","Concedes +1 in exchange for stable +0.5"
+Aim 10.90 (safe +0.5 only),10.90,"=B30*$B$7/($B$6+$B$7)","=SQRT(2*B30*$B$6*$B$7/($B$6+$B$7))","=D30/$B$6+(D30-SQRT(D30^2-2*$B$7*($B$8-C30)))/$B$7","=B30+$B$9","=NORM.DIST(10.5,F30,$B$10,TRUE)-NORM.DIST(10,F30,$B$10,TRUE)","=NORM.DIST(11,F30,$B$10,TRUE)-NORM.DIST(10.5,F30,$B$10,TRUE)","=NORM.DIST(10,F30,$B$10,TRUE)",=$B$12,"=(1-J30)*(G30+H30*0.5)","Conservative — overshoot risk to no-bonus zone"
+,,,
+DECISION RULES,,,
+"Primary: pick row with max E[stop_bonus] (column K)",,,
+"Secondary: among ties (≤ 0.05 pt), pick row with lowest t_finish (column E)",,,
+"Veto: if opponent is expected to score 0 bonus with high prob, and your best E[bonus] < 0.3, All-out wins on time alone",,,
+"Recalibrate past_sigma every 3-5 runs; drop stale data if setup changes",,,
+,,,
+NOTES,,,
+"This sheet uses US locale: NORM.DIST uses commas. If your Excel uses ';' as list separator (BR locale), replace commas with semicolons in the formulas",,,
+"P(DNF) > 0.1 is a strong warning — that row is gambling DNF against bonus",,,
+"The model assumes stop_pos ~ N(D_aim+past_mu, past_sigma^2). Validate with a Q-Q plot once you have ≥10 runs",,,
