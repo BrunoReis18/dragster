@@ -47,6 +47,7 @@ pico_sdk_init()
 include("lib/PicoHM01B0/PicoHM01B0.cmake")
 include("lib/PicoBNO055/PicoBNO055.cmake")
 include("lib/wifi_stream/telemetry_stream.cmake")
+include("lib/ota/ota.cmake")
 
 # create map/bin/hex file etc.
 #pico_add_extra_outputs(${NAME})

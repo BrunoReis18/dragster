@@ -211,6 +211,11 @@ static err_t telemetry_tcp_accept(void *arg, struct tcp_pcb *newpcb, err_t err) 
 
 /* Main server loop running on core1 */
 static void telemetry_server_thread(void) {
+    // Register core1 as a multicore-lockout victim so core0 can call
+    // flash_safe_execute() (used by rom_explicit_buy during OTA confirm).
+    // Without this, flash_safe_execute returns PICO_ERROR_NOT_PERMITTED (-4).
+    multicore_lockout_victim_init();
+
     telemetry_state = calloc(1, sizeof(telemetry_state_t));
     if (!telemetry_state) {
         printf("Failed to allocate telemetry state\n");
